@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN" data-chat="local">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f6f3">
+<title>云财漫游 · 云南财经大学双校区 3D 互动地图</title>
+<meta name="description" content="非官方校园游戏。自由探索龙泉路和安宁校区，和同学问路、骑自行车、参加比赛，夜逛财大步行街。">
+<link rel="stylesheet" href="game.css?v=4">
+</head>
+<body>
+<div id="paper"></div>
+<main id="world"></main>
+<svg id="routeLine" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+<div id="markers"></div>
+<header>
+ <div class="brand">
+  <svg class="seal" viewBox="0 0 60 60" aria-hidden="true">
+   <circle cx="30" cy="30" r="29.7" fill="currentColor"/>
+   <g fill="none" stroke="#fff9ec" stroke-width="1.15" stroke-linejoin="round">
+    <circle cx="30" cy="30" r="26.6"/><path d="M9 42h42M13 45h34M11 41V23l13-3v20m12 0V20l13 3v18M22 20v-3h3a5 5 0 0110 0h3v3M27 40V18a3 3 0 116 0v22M30 16v17M27 21h6m-6 4h6m-6 4h6"/>
+    <path stroke-width="2" d="M14 26h3m2-1h3m-8 5h3m2-1h3m-8 5h3m2-1h3m16-8h3m2 1h3m-8 3h3m2 1h3m-8 3h3m2 1h3"/>
+    <path d="M10 40q20-11 40 0m-33 1v-3m4 3v-4m18 4v-4m4 4v-3"/>
+   </g><text x="30" y="52" text-anchor="middle" font-family="Georgia" fill="white" font-size="6.7" letter-spacing="1.4">1951</text>
+  </svg>
+  <div><h1>云南财经大学</h1><div class="en">YUNNAN UNIVERSITY OF FINANCE AND ECONOMICS</div></div>
+  <label class="sitelabel" title="切换龙泉路、安宁校区"><select id="school" aria-label="选择校区"><option value="longquan">龙泉路校区</option><option value="anning">安宁校区</option></select><span data-icon="down"></span></label>
+ </div>
+ <nav id="zones" aria-label="切换校区分区">
+   <button data-zone="全景" class="on">全景</button><button data-zone="南院">南院</button><button data-zone="北院">北院</button><button data-zone="春园">春园</button>
+ </nav>
+ <div class="tools">
+   <button id="night" class="square" title="切换夜景" aria-label="切换夜景" data-icon="moon"></button>
+   <button id="fs" class="square" title="全屏" aria-label="全屏" data-icon="expand"></button>
+   <button id="help" class="square" data-icon="help" title="使用说明与资料来源" aria-label="使用说明与资料来源"></button>
+   <button id="tour" title="自动漫游" aria-label="自动漫游" data-icon="tour">自动漫游</button>
+   <button id="openLife" data-icon="spark" aria-haspopup="dialog">校园生活</button>
+   <button id="entry" class="primary" data-icon="walk">进入校园</button>
+ </div>
+</header>
+<div id="filters">
+ <div class="search card" id="search">
+  <span data-icon="search"></span>
+  <input id="query" type="search" autocomplete="off" aria-label="搜索校内地点" aria-controls="list" placeholder="搜索楼宇、校门、店名…">
+  <kbd>/</kbd><button id="clear" title="清除搜索" aria-label="清除搜索" data-icon="close" hidden></button>
+  <span class="divider"></span>
+  <button class="square" id="directions" data-icon="route" title="步行和骑车路线" aria-label="步行和骑车路线"></button>
+ </div>
+ <div id="cats" aria-label="筛选地点类别"></div>
+</div>
+<section id="panel" class="card" hidden>
+ <div id="panelHead"></div>
+ <div id="list"></div>
+</section>
+<aside class="dock" id="dock" aria-label="地图工具">
+ <button id="compass" class="card" title="转向图示北方" aria-label="转向图示北方">
+  <svg viewBox="0 0 64 64" id="needle" aria-hidden="true"><g stroke="#a3aaa8" stroke-width="1"><path d="M7 32h4M53 32h4M32 53v4" /></g><text x="32" y="14.5" font-size="11.5" font-family="Arial" font-weight="700" text-anchor="middle" fill="currentColor">N</text>
+    <path d="M32 17 39 34 32 31 25 34Z" fill="#ba3a46"/><path d="M32 49 25 32 32 35 39 32Z" fill="#9facaf"/></svg>
+ </button>
+ <div class="toolbox card">
+   <button id="home" class="square" title="复位视角" aria-label="复位视角" data-icon="aim"></button>
+   <button id="flat" class="square" title="切换俯视平面图" aria-label="切换俯视平面图">2D</button>
+   <button id="labels" class="square" title="显示或隐藏地名" aria-label="显示或隐藏地名" data-icon="label"></button>
+   <button id="mapSound" class="square openSound" aria-label="声音设置" aria-haspopup="dialog"></button>
+ </div>
+ <div class="toolbox card">
+   <button id="plus" class="square" title="放大" aria-label="放大" data-icon="plus"></button>
+   <button id="minus" class="square" title="缩小" aria-label="缩小" data-icon="minus"></button>
+ </div>
+</aside>
+<div id="mini" class="card" hidden><svg viewBox="140 130 1520 1070" aria-label="缩略图 · 点击跳转" id="miniSvg"></svg><span id="miniWord"></span></div>
+<div id="spots" aria-label="地标速览">
+ <button id="fold" title="收起地标" data-icon="layers">地标速览<span data-icon="down"></span></button>
+ <div id="gallery"></div>
+</div>
+<div id="tourPanel" class="card" hidden></div>
+<footer><div class="instructions"><span data-icon="mouse"></span>左键平移<i></i>右键旋转<i></i>滚轮缩放</div>
+ <button id="source">非官方导览示意<span data-icon="info"></span></button></footer>
+<dialog id="manual" class="card">
+ <div class="row title"><div><small id="guideCampus">龙泉路校区</small><h2>地图使用说明</h2></div><button class="square" aria-label="关闭说明" id="closeHelp" data-icon="close"></button></div>
+ <div class="manual-body">
+   <p>可搜索建筑名、宿舍号、校门或部分院系名。选择一个地点即可查看位置和周边，也可以设为起点或终点。选好路线，点“步行”或“骑车”就能从起点出发。左上角显示目的地与距离，绿色箭头会沿着三维模型里的通路指引。</p>
+   <table>
+   <tr><th>操作</th><th>电脑</th><th>触屏</th></tr>
+   <tr><td>平移</td><td>左键拖动 / 方向键</td><td>单指拖动</td></tr>
+   <tr><td>旋转</td><td>右键拖动 / Q、E</td><td>双指旋转</td></tr>
+   <tr><td>倾斜</td><td>右键上下拖动</td><td>双指上下滑动</td></tr>
+   <tr><td>缩放</td><td>滚轮 / +、−</td><td>双指开合</td></tr>
+   </table>
+   <p><b>/</b> 搜索　 <b>R</b> 复位　 <b>Esc</b> 关闭面板或退出漫游</p>
+   <h3>自由探索</h3><p>点“进入校园”自由走动，或在地点卡片上进入附近。拖动视角，W、A、S、D 移动，1 到 4 切换步行、自行车、电动车、滑板，C 切换视角，Esc 回地图。触屏请使用左下角摇杆。</p>
+   <p>点身边的角色或按 T 交谈，可以问食堂、运动场、图书馆或外卖。按 E 搭乘巡逻车、下车或参与附近的事件。</p>
+   <p>打开“校园生活”可以参加球赛、百米挑战、“死命登”骑行赛、逛小吃街，或遇见随机趣事。探索中也能按 G 打开。也可以选择专业，跟老师聊课堂趣事、答一道题。地图搜索支持专业名和老师称呼。</p>
+   <p>宿舍和校门的取餐架可能发生临时求助。遇到失窃时按 E 从后方追赶红衣贼，左右换道收集加速币，按空格跳过路障。人物、对话、巡逻和外卖情节为游戏创作。</p>
+   <h3>位置与资料</h3>
+   <p><span id="schoolAddr">云南省昆明市五华区龙泉路 237 号。</span>模型参考校方平面图、校园导览图与实景照片制作。楼体、绿化、道路、指北方向及周围街区均为示意，未作现场测绘。</p>
+   <p>校园生活里的角色、赛道、故事与部分摊位均为虚构。试吃记录和骑行最佳成绩只保存在当前浏览器。</p>
+   <p>校门编号按 2026 年 6 月校方导览图标示。步行路线仅供了解方位，部分路段在校外，无实时定位、门禁和施工信息，请以现场指引为准。</p>
+   <div class="sources">
+    <a target="_blank" rel="noopener noreferrer" href="https://www.ynufe.edu.cn/info/1672/276112.htm">学校校园地图 ↗</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://www.ynufe.edu.cn/xww/info/1182/265881.htm">校区平面图 ↗</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://lib.ynufe.edu.cn/info/1044/24411.htm">图书馆布局 ↗</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://www.ynufe.edu.cn/info/1281/80242.htm">学生摄影作品 ↗</a>
+   </div>
+ </div>
+</dialog>
+<dialog id="soundPanel" class="card" aria-labelledby="soundTitle">
+ <div class="row"><h2 id="soundTitle">声音设置</h2><button id="closeSound" class="square" data-icon="close" aria-label="关闭声音设置" autofocus></button></div>
+ <label for="musicVolume"><span data-icon="tune"></span>背景音乐<output id="musicPercent" for="musicVolume"></output></label>
+ <input id="musicVolume" type="range" min="0" max="100" aria-label="背景音乐音量">
+ <label for="effectsVolume"><span data-icon="speaker"></span>动作音效<output id="effectsPercent" for="effectsVolume"></output></label>
+ <input id="effectsVolume" type="range" min="0" max="100" aria-label="动作音效音量">
+ <button id="muteAll"></button>
+ <div id="soundNote" role="status"></div>
+ <div class="soundCredit"><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037" target="_blank" rel="noopener noreferrer">Carefree · Kevin MacLeod</a><br>
+ <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · 已剪辑、调音并循环</div>
+</dialog>
+<section id="play" aria-label="校园自由探索" hidden>
+ <div id="locator">
+   <div id="hereMark" data-icon="label"></div>
+   <div><small id="hereZone">龙泉路校区</small><h2 id="hereTitle">新阳广场</h2></div>
+ </div>
+ <div id="playTools">
+   <button id="pSound" class="pIcon openSound" aria-label="声音设置" aria-haspopup="dialog"></button>
+   <button id="pView" class="pIcon" data-icon="cam" title="切换第一 / 第三人称 C" aria-label="切换视角"></button>
+   <button id="pLight" class="pIcon" data-icon="moon" title="切换日夜" aria-label="切换日夜"></button>
+   <button id="pHelp" class="pIcon" data-icon="help" title="操作说明与回到起点" aria-label="探索说明"></button>
+   <button id="pBack" data-icon="layers" title="返回地图 Esc">返回地图</button>
+ </div>
+ <div id="encounterTools">
+   <button id="life" data-icon="spark" aria-haspopup="dialog" title="校园生活 · G">校园生活 <kbd>G</kbd></button>
+ </div>
+ <div id="activities" hidden>
+   <article role="dialog" aria-modal="true" aria-labelledby="activityTitle">
+    <header><div><small id="activityCampus"></small><h2 id="activityTitle">校园生活</h2></div><button id="activityClose" class="pIcon" aria-label="关闭校园生活" data-icon="close"></button></header>
+    <div id="teams">
+     <button id="nextMoment" title="在前方遇见随机趣事"><span class="sportBadge" data-icon="spark"></span><strong>校园趣事</strong><small>已体验 <b id="eventCount">0/10</b></small></button>
+    </div>
+    <button id="rideTrip"><span data-icon="cycle"></span><b>死命登</b><span id="rideStatus">骑行挑战 · 280 米</span></button>
+    <button id="streetTrip"><span data-icon="food"></span><b>逛小吃街</b><span id="streetStatus"></span><span data-icon="arrow"></span></button>
+    <section id="streetList" hidden>
+     <div class="streetHead"><button id="streetBack">返回校园生活</button><button id="streetEntry" data-icon="walk">从街口逛起</button></div>
+     <p id="streetIntro"></p>
+     <div id="stalls"></div>
+     <small>点菜名去摊前。年份代表老店报道时间，“创作”代表虚构店铺。店名出处可在摊位查看。铺位、菜单和角色为游戏创作。<a id="marketMap" target="_blank" rel="noopener noreferrer">用高德地图查周边美食 ↗</a></small>
+    </section>
+    <div class="facultyHeading"><h3>找老师聊聊</h3><span id="quizCount"></span></div>
+    <label id="facultySearch"><span data-icon="search"></span><input id="facultyFilter" type="search" placeholder="搜索专业、老师或地点" aria-label="在本校区找老师" autocomplete="off"></label>
+    <div id="facultyList"></div>
+    <p id="noTeachers" hidden>没找到这位老师，试试其他专业或切换校区。</p>
+    <small>老师和见面地点为游戏创作。每位老师准备了两道题。</small>
+   </article>
+ </div>
+ <button id="askNPC" hidden data-icon="chat" title="和身边的人聊聊 · T"><span id="askName">和同学交谈</span><kbd>T</kbd></button>
+ <button id="walkCompass" hidden title="点击停止指路"><b id="walkArrow" data-icon="up"></b><span id="walkCompassText"><b id="walkName"></b><span id="walkDistance"></span></span><span data-icon="close"></span></button>
+ <div id="conversation" hidden>
+   <article id="foodDesk" hidden role="dialog" aria-modal="true" aria-labelledby="dish">
+     <div id="stallTitle"><div id="dishArt"></div><div><small id="stallName"></small><h2 id="dish"></h2></div><button id="foodClose" data-icon="close" aria-label="离开摊位"></button></div>
+     <p id="foodHint" aria-live="polite"></p>
+     <div id="ingredients" hidden></div>
+     <div id="meter" hidden><span id="perfect"></span><i id="foodNeedle"></i></div>
+     <div id="orderActions"></div>
+     <div id="stallFooter"><button id="chatVendor" data-icon="chat">和摊主聊</button><span id="shopCredit"></span></div>
+   </article>
+   <article role="dialog" aria-modal="true" aria-label="和校园人物交谈">
+     <div id="chatHeading"><div><small id="chatRole"></small><h2 id="speaker"></h2></div>
+       <button id="topic" data-icon="spark">随便聊聊</button>
+       <button id="another" data-icon="swap">换个人</button>
+       <button id="doneTalking" data-icon="close" title="结束交谈" aria-label="结束交谈"></button>
+     </div>
+     <p id="reply" aria-live="polite"></p>
+     <div id="talkSteps" hidden>
+       <button id="showPath" data-icon="route">给我指路</button>
+       <button id="leadMe" data-icon="walk">带我过去</button>
+       <button id="chatMore">趣事</button>
+     </div>
+     <div id="chatAbout"><button id="myStory" data-icon="spark">后来呢</button><button id="major" hidden>专业学啥</button><button id="askClass"></button></div>
+     <div id="chatChoices" hidden></div>
+     <div id="chatIdeas"></div>
+     <form id="chatForm"><input id="chatInput" maxlength="96" enterkeyhint="send" aria-label="问问校园人物" placeholder="问个问题，如“足球场在哪？”" autocomplete="off"><button type="submit" aria-label="发送" data-icon="arrow"></button></form>
+     <small class="chatNote" id="chatNote" aria-live="polite"></small>
+   </article>
+ </div>
+ <section id="cycleTrial" hidden aria-label="死命登 · 校园骑行挑战">
+  <div id="cycleDesk">
+   <article role="dialog" aria-modal="true" aria-labelledby="rideTitle">
+    <button class="openSound deskSound" aria-label="声音设置" aria-haspopup="dialog"></button>
+    <div id="raceCourse"></div><h2 id="rideTitle"></h2><strong id="rideBest"></strong>
+    <p id="rideRules"></p>
+    <div id="rideTips">倒计时结束后交替点左右脚，或连点空格。每秒踩 3 次，连续踩准 6 次就能冲刺。进度条上两个小点是对手。</div>
+    <div class="pair"><button id="rideExit">返回校园</button><button id="rideStart">准备出发</button></div>
+   </article>
+  </div>
+  <div id="cycleDash" hidden>
+   <div id="cycleTop"><b id="rideRank"></b><b id="rideClock"></b><b id="rideSpeed"></b><button id="rideStop" data-icon="pause" aria-label="暂停骑行"></button></div>
+   <div id="rideStroke"></div>
+   <div id="cycleProgress"><b id="rideLeft"></b><div><i id="rideMeter"></i><b id="rival1"></b><b id="rival2"></b></div></div>
+   <div id="pedals"><button data-pedal="-1">左脚 <kbd>A</kbd></button><button data-pedal="1">右脚 <kbd>D</kbd></button></div>
+  </div>
+ </section>
+ <section id="match" hidden aria-label="校园球赛与百米挑战">
+  <div id="scoreboard">
+    <span id="venueName"></span><div id="tally"></div>
+    <button id="stopGame" data-icon="pause" aria-label="暂停比赛"></button>
+  </div>
+  <canvas id="formation" width="232" height="322" aria-label="场上站位"></canvas>
+  <div id="ballFocus"></div>
+  <div id="playerTag">你</div><div id="passTag"></div>
+  <div id="coach" aria-live="polite"></div>
+  <div id="powerBar" hidden><i></i><b></b><small>到绿色松开</small></div>
+  <div id="fieldInput">
+    <div id="fieldStick" aria-label="移动"><b>移动</b><i></i></div>
+    <button id="teamPass"></button><button id="teamShoot"></button>
+  </div>
+  <div id="trackInput">
+    <div id="metres"><i></i><b></b></div>
+    <button data-foot="-1">左脚 <kbd>A</kbd></button><button data-foot="1">右脚 <kbd>D</kbd></button>
+  </div>
+  <div id="matchDialog" hidden>
+   <article role="dialog" aria-modal="true" aria-labelledby="matchTitle">
+     <button class="openSound deskSound" aria-label="声音设置" aria-haspopup="dialog"></button>
+     <small id="matchPlace"></small>
+     <h2 id="matchTitle"></h2>
+     <p id="gameRules"></p><div id="gameKeys"></div>
+     <div class="racePair"><button id="leaveGame">返回校园</button><button id="startGame">开始比赛</button></div>
+   </article>
+  </div>
+ </section>
+ <section id="race" hidden aria-label="追上外卖贼">
+  <div id="raceHud" hidden>
+    <div id="raceBar">
+      <div class="runBadge" data-icon="bag"></div>
+      <div class="raceWhere"><strong id="racePlace"></strong><span>还差 <b id="gapMetres">9.8</b> m 抓到贼</span></div>
+      <div class="runScore"><b>+ <span id="collected">0</span></b><span id="raceTime">0 s</span></div>
+      <button id="racePause" aria-label="暂停追逐" title="暂停追逐  Esc" data-icon="pause"></button>
+      <div id="progressRoad"><i id="chaseProgress"></i><b id="escapeProgress"></b></div>
+    </div>
+    <span id="raceTarget" class="badge3d">外卖贼</span>
+    <div id="raceNotice" role="status"></div>
+    <div id="raceKeys">
+      <button data-run="left" data-icon="left" aria-label="向左换道">左 <kbd>A</kbd></button>
+      <button data-run="jump" data-icon="up">跳跃 <kbd>空格</kbd></button>
+      <button data-run="right" data-icon="right" aria-label="向右换道">右 <kbd>D</kbd></button>
+    </div>
+  </div>
+  <div id="racePanel" hidden>
+   <article role="dialog" aria-modal="true" aria-label="外卖追逐">
+    <button class="openSound deskSound" aria-label="声音设置" aria-haspopup="dialog"></button>
+    <div class="runTitle"><div class="runBadge" data-icon="bag"></div>
+      <div><small>偶遇 · 校园跑酷</small>
+       <h2 data-race="pause">追逐已暂停</h2><h2 data-race="end" id="resultTitle"></h2>
+      </div>
+    </div>
+    <div data-race="pause" class="runRules">
+      <div data-icon="left">左右换道，捡金币加速 <b>A / D</b></div>
+      <div data-icon="up">跳过栏杆和纸箱 <b>空格</b></div>
+      <div data-icon="walk">自动向前跑，追上就抓到</div>
+    </div>
+    <div data-race="end"><p id="resultText"></p><p id="resultNote"></p></div>
+    <div class="runFine"><span>虚构游戏事件</span></div>
+    <div class="racePair"><button id="exitRace">返回校园</button><button id="goRace">继续追</button></div>
+   </article>
+  </div>
+ </section>
+ <div id="photoCard" hidden>
+   <article><canvas id="instant" aria-label="云财合影"></canvas>
+    <div class="shotActions"><a id="downloadShot" download>保存合照</a><button id="closeShot">继续探索</button></div></article>
+ </div>
+ <div id="townLabels"></div><div id="worldBadges"></div>
+ <button id="doAction" hidden><kbd>E</kbd><span>互动</span></button>
+ <div id="gameMessage" role="status" hidden></div>
+ <div id="radarBox">
+   <button id="radarBtn" aria-label="在大地图查看当前位置" title="在大地图查看当前位置"><canvas id="radar" width="490" height="376"></canvas><span data-icon="expand"></span></button>
+   <div id="pace"><span id="modeName">步行</span><b id="speed">0</b><small>km/h</small></div>
+ </div>
+ <div id="modes" aria-label="交通方式"></div>
+ <div id="moveTips"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动<i></i><kbd>Shift</kbd> 跑步<i></i>拖动转向<i></i><kbd>C</kbd> 切视角</div>
+ <div id="stick"><span></span><b>移动</b></div>
+ <div id="touchKeys"><button id="brake" data-icon="brake" hidden>刹车</button><button id="dash" data-icon="walk">加速</button></div>
+ <div id="playGuide" hidden>
+   <article class="card"><h2>自由探索</h2>
+    <p>在道路、操场、广场和林间走动。可以在地图选一个地点进入附近的室外场景。也可以选好路线后点“步行”或“骑车”，沿绿色箭头前进。点路线名称就能停止指引。</p>
+    <p class="keyHelp"><b>W / S</b>　前进与后退<br><b>A / D</b>　左右转向<br><b>1 / 2 / 3 / 4</b>　步行、自行车、电动车、滑板<br><b>Shift</b>　加速　 <b>空格</b>　刹车<br><b>拖动</b>　转向、抬头低头，右键环顾四周<br><b>C</b>　切换第一、第三人称<br><b>Esc</b>　返回校园地图</p>
+    <p class="touchHelp">底部切换交通方式。左下角摇杆移动，右手拖动画面控制视角。点击右上方相机切换第一、第三人称。</p>
+    <p>靠近角色后，点人物或按 T 交谈。可以问路、问趣事，或输入想找的楼名。按 E 触发附近的互动、搭车和下车。</p>
+    <p>趣事会在探索时随机出现。也可在“校园生活”里点“校园趣事”碰个彩蛋。试试帮同学拍毕业照。</p>
+    <p>点“校园生活”或按 G，选择想参加的比赛，或找不同专业的老师聊天。“死命登”是骑行挑战，交替点左右脚或按 A、D 争取先冲线。地图也可以按专业、老师姓氏加“老师”查找。</p>
+    <p>经过宿舍或校门时可能偶遇外卖失窃。听到求助，倒计时结束前按 E，从后面追上红衣人。追逐中按 A / D 换道、空格跳跃，也能点屏幕下方的按钮。</p>
+    <p class="fine">非官方校园游戏。建筑、道路及活动情节为示意或创作。</p>
+    <div class="pair"><button id="respawn">回到起点</button><button class="primary" id="keepGoing">继续探索</button></div>
+   </article>
+ </div>
+</section>
+
+<div id="status" role="status" aria-live="polite"></div>
+<div id="loading"><div class="loading-symbol"></div><strong>云南财经大学</strong><span id="progress">正在载入三维校园…</span><noscript>请在支持 JavaScript 的浏览器中打开。</noscript></div>
+<script src="game.js?v=4"></script>
+</body>
+</html>
