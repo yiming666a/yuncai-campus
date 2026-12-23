@@ -6,7 +6,59 @@
 <meta name="theme-color" content="#f5f6f3">
 <title>云财漫游 · 云南财经大学双校区 3D 互动地图</title>
 <meta name="description" content="非官方校园游戏。自由探索龙泉路和安宁校区，和同学问路、骑自行车、参加比赛，夜逛财大步行街。">
-<link rel="stylesheet" href="game.css?v=4">
+<link rel="icon" href="data:,">
+<link rel="preload" href="campus-62374b1b2038.js" as="script">
+<script>// Load the chosen campus only. Keep completed parts so refreshes resume a slow transfer.
+window.mapReady=(async()=>{
+  const site=location.hash.split('/')[0]==='#anning'?'anning':'longquan'
+  const files={"longquan":[["0722824779c7c365e30e",98304],["51c03b797af3ddc3964b",98304],["f87ad01029d84d6b9795",98304],["e7d3f2e94b820efa2879",98304],["152668c327bb37ad61ce",98304],["2a895977eb43ab64e12d",98304],["5d864be5c64cb4321cec",98304],["cd2d5e1daf7a07581eea",98304],["369a4d8fddf11673aadc",98304],["4d089368c1a040141139",98304],["3a1195115fd503e10089",98304],["9718347c602755b4c38f",98304],["7c65e003baf4cb7177ee",98304],["d88bb235772aaf60ed4c",98304],["05952df29f46e58406e5",98304],["69bd7cc7c99aabfdcb9a",98304],["bd121e1645c2fb11d91e",98304],["ac61fa5689ea04618e89",38116]],"anning":[["ac0d973b4f7aaed49162",98304],["a7ad8d640eeaa06bc798",98304],["bd66ff85a89a5b7ce7e3",98304],["f07e5dc728d02ddd5d49",98304],["fd87052ebb0870837ec6",98304],["b19cf7087d2a8ec1ace7",98304],["a4203a47b2e552da0c3e",98304],["cb5bec8aadabc7eb06f4",98304],["1c64847474a92fa7a106",98304],["54cb9a2cb533c43fdec9",98304],["d667227e7712dcca4b65",98304],["b4669298e931bcc98b7d",32139]]}[site]
+  const bytes=new Array(files.length)
+  let cursor=0,received=0
+  const sum=files.reduce((n,f)=>n+f[1],0)
+  function show(){
+    const p=document.getElementById('progress')
+    if(p)p.textContent=received===sum?'正在构建三维校园…':'正在载入'+(site==='anning'?'安宁':'龙泉路')+'校区 · '+Math.floor(received*100/sum)+'%'
+  }
+  let cache
+  try{cache=await caches.open('ynufe-models-1')}catch{}
+  async function part([id,len]){
+    const url='maps/'+id+'.bin'
+    let saved
+    try{saved=await cache?.match(url)}catch{}
+    for(let attempt=0;attempt<3;attempt++){
+      const abort=new AbortController()
+      const timer=setTimeout(()=>abort.abort(),95000)
+      try{
+        const r=saved||await fetch(url,{signal:abort.signal,cache:attempt?'reload':'default'})
+        if(!r.ok)throw Error('校园资源暂时不可用')
+        const a=await r.arrayBuffer()
+        if(a.byteLength!==len)throw Error('校园数据不完整')
+        if(crypto.subtle){
+          const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',a))
+          const tag=Array.from(hash.slice(0,10),b=>b.toString(16).padStart(2,'0')).join('')
+          if(tag!==id)throw Error('请重新载入校园数据')
+        }
+        if(!saved&&cache)cache.put(url,new Response(a)).catch(()=>{})
+        received+=len;show()
+        return a
+      }catch(e){
+        saved=null
+        if(attempt===2)throw e
+      }finally{clearTimeout(timer)}
+    }
+  }
+  async function worker(){
+    while(cursor<files.length){
+      const i=cursor++
+      bytes[i]=await part(files[i])
+    }
+  }
+  await Promise.all(Array.from({length:5},worker))
+  return new Blob(bytes)
+})().catch(e=>e)
+
+</script>
+<link rel="stylesheet" href="campus-a8b67059509b.css">
 </head>
 <body>
 <div id="paper"></div>
@@ -136,6 +188,7 @@
     <div id="teams">
      <button id="nextMoment" title="在前方遇见随机趣事"><span class="sportBadge" data-icon="spark"></span><strong>校园趣事</strong><small>已体验 <b id="eventCount">0/10</b></small></button>
     </div>
+    <button id="catTrip" aria-haspopup="dialog"><img alt=""><span><b>校园寻喵</b><small>拍张明信片，和猫一起逛校园</small></span><strong id="catCount"></strong><span data-icon="right"></span></button>
     <button id="rideTrip"><span data-icon="cycle"></span><b>死命登</b><span id="rideStatus">骑行挑战 · 280 米</span></button>
     <button id="streetTrip"><span data-icon="food"></span><b>逛小吃街</b><span id="streetStatus"></span><span data-icon="arrow"></span></button>
     <section id="streetList" hidden>
@@ -262,6 +315,54 @@
    </article>
   </div>
  </section>
+ <dialog id="catBook" class="catPaper" aria-labelledby="bookTitle">
+  <div class="catHeading"><div><small>云财漫游　/　双校区相册</small><h2 id="bookTitle">校园寻喵</h2></div>
+    <button id="catBookClose" class="catCircle" aria-label="关闭相册" data-icon="close"></button></div>
+  <div id="catTabs"><button id="bookLong"></button><button id="bookAn"></button></div>
+  <p id="bookHint"></p>
+  <div id="catList"></div>
+  <p id="bookFooter">猫咪和故事均为虚构。照片只保存在当前浏览器，喜欢的可以下载。</p>
+ </dialog>
+ <div id="catTrail" hidden>
+  <button id="catStep"><span data-icon="paw"></span><span><b id="trailTitle"></b><small id="trailAction"></small></span></button>
+  <button id="trailStop" data-icon="close" aria-label="停止找猫"></button>
+ </div>
+ <section id="catStudio" hidden aria-label="校猫相机">
+   <div id="camTop">
+    <button id="camLeave" class="catCircle" data-icon="left" aria-label="退出拍摄"></button>
+    <div><small id="camPlace"></small><b id="camName"></b></div>
+    <button id="camLight" class="catCircle" aria-label="切换日夜"></button>
+   </div>
+   <div id="catFrame" aria-label="拖动取景">
+    <span id="camStamp"></span><span id="camMoment">抓拍时刻</span>
+    <span class="corner"></span><span class="corner"></span>
+   </div>
+   <div id="camDeck">
+    <p id="camPrompt" aria-live="polite"></p>
+    <div class="camRow">
+      <button id="camTease"><span data-icon="paw"></span>逗一逗</button>
+      <button id="camShoot" aria-label="拍照" title="拍照 · 空格"><span></span></button>
+      <button id="camZoom"><span id="catLens">1×</span>变焦</button>
+    </div>
+   </div>
+ </section>
+ <dialog id="catReview" class="catPaper" aria-label="校园猫咪明信片">
+   <div id="printContent">
+    <div class="printWrap"><img id="catPrint" alt="校园寻喵明信片"></div>
+    <div id="printDeck">
+      <div class="catHeading"><h2 id="printTitle"></h2>
+       <button id="printClose" class="catCircle" aria-label="关闭照片" data-icon="close"></button></div>
+      <p id="printNote" role="status"></p>
+      <div class="printRow">
+       <button id="camRetake" data-icon="cam">重拍</button>
+       <a id="catDownload" download data-icon="save">下载</a>
+      </div>
+      <button id="keepPhoto"></button>
+      <button id="catFollow"></button>
+      <button id="nextCat">去找下一只<span data-icon="arrow"></span></button>
+    </div>
+   </div>
+ </dialog>
  <div id="photoCard" hidden>
    <article><canvas id="instant" aria-label="云财合影"></canvas>
     <div class="shotActions"><a id="downloadShot" download>保存合照</a><button id="closeShot">继续探索</button></div></article>
@@ -284,6 +385,7 @@
     <p class="touchHelp">底部切换交通方式。左下角摇杆移动，右手拖动画面控制视角。点击右上方相机切换第一、第三人称。</p>
     <p>靠近角色后，点人物或按 T 交谈。可以问路、问趣事，或输入想找的楼名。按 E 触发附近的互动、搭车和下车。</p>
     <p>趣事会在探索时随机出现。也可在“校园生活”里点“校园趣事”碰个彩蛋。试试帮同学拍毕业照。</p>
+    <p>在“校园生活”里打开“校园寻喵”。跟着爪印靠近校猫，点“逗一逗”再按快门。收进相册后可让猫陪你步行。</p>
     <p>点“校园生活”或按 G，选择想参加的比赛，或找不同专业的老师聊天。“死命登”是骑行挑战，交替点左右脚或按 A、D 争取先冲线。地图也可以按专业、老师姓氏加“老师”查找。</p>
     <p>经过宿舍或校门时可能偶遇外卖失窃。听到求助，倒计时结束前按 E，从后面追上红衣人。追逐中按 A / D 换道、空格跳跃，也能点屏幕下方的按钮。</p>
     <p class="fine">非官方校园游戏。建筑、道路及活动情节为示意或创作。</p>
@@ -293,7 +395,7 @@
 </section>
 
 <div id="status" role="status" aria-live="polite"></div>
-<div id="loading"><div class="loading-symbol"></div><strong>云南财经大学</strong><span id="progress">正在载入三维校园…</span><noscript>请在支持 JavaScript 的浏览器中打开。</noscript></div>
-<script src="game.js?v=4"></script>
+<div id="loading"><div class="loading-symbol"></div><strong>云南财经大学</strong><span id="progress">首次载入稍慢，已下载的地图会保存在本机…</span><noscript>请在支持 JavaScript 的浏览器中打开。</noscript></div>
+<script src="campus-62374b1b2038.js" onerror="document.getElementById('progress').textContent='下载中断，请检查网络后刷新页面。'"></script>
 </body>
 </html>
