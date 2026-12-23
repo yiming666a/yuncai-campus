@@ -7,7 +7,7 @@
 <title>云财漫游 · 云南财经大学双校区 3D 互动地图</title>
 <meta name="description" content="非官方校园游戏。自由探索龙泉路和安宁校区，和同学问路、骑自行车、参加比赛，夜逛财大步行街。">
 <link rel="icon" href="data:,">
-<link rel="preload" href="campus-62374b1b2038.js" as="script">
+<link rel="preload" href="campus-80131f26c116.js" as="script">
 <script>// Load the chosen campus only. Keep completed parts so refreshes resume a slow transfer.
 window.mapReady=(async()=>{
   const site=location.hash.split('/')[0]==='#anning'?'anning':'longquan'
@@ -17,8 +17,11 @@ window.mapReady=(async()=>{
   const sum=files.reduce((n,f)=>n+f[1],0)
   function show(){
     const p=document.getElementById('progress')
+    const bar=document.getElementById('mapProgress')
+    if(bar)bar.value=received/sum
     if(p)p.textContent=received===sum?'正在构建三维校园…':'正在载入'+(site==='anning'?'安宁':'龙泉路')+'校区 · '+Math.floor(received*100/sum)+'%'
   }
+  document.addEventListener('DOMContentLoaded',show,{once:true})
   let cache
   try{cache=await caches.open('ynufe-models-1')}catch{}
   async function part([id,len]){
@@ -56,9 +59,12 @@ window.mapReady=(async()=>{
   await Promise.all(Array.from({length:5},worker))
   return new Blob(bytes)
 })().catch(e=>e)
+if('serviceWorker' in navigator)window.addEventListener('load',()=>{
+  navigator.serviceWorker.register('./campus-sw.js').catch(()=>{})
+},{once:true})
 
 </script>
-<link rel="stylesheet" href="campus-a8b67059509b.css">
+<link rel="stylesheet" href="campus-edf03ee8e854.css">
 </head>
 <body>
 <div id="paper"></div>
@@ -395,7 +401,8 @@ window.mapReady=(async()=>{
 </section>
 
 <div id="status" role="status" aria-live="polite"></div>
-<div id="loading"><div class="loading-symbol"></div><strong>云南财经大学</strong><span id="progress">首次载入稍慢，已下载的地图会保存在本机…</span><noscript>请在支持 JavaScript 的浏览器中打开。</noscript></div>
-<script src="campus-62374b1b2038.js" onerror="document.getElementById('progress').textContent='下载中断，请检查网络后刷新页面。'"></script>
+<div id="loading"><div class="loading-symbol"></div><strong>云南财经大学</strong><progress id="mapProgress" aria-label="校区下载进度" style="width:min(232px,76vw);height:9px;accent-color:#a81937" max="1"></progress>
+<span id="progress">正在连接校园…</span><small style="line-height:1.75;color:#536c67">首次进入可能需要几分钟<br>浏览器会尽量保存进度，刷新可以续传</small><noscript>请在支持 JavaScript 的浏览器中打开。</noscript></div>
+<script src="campus-80131f26c116.js" onerror="document.getElementById('progress').textContent='下载中断，请检查网络后刷新页面。'"></script>
 </body>
 </html>
