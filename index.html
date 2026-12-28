@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-chat="local" data-release="13">
+<html lang="zh-CN" data-chat="local" data-release="14">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%2210%22%20fill%3D%22%23941f3c%22%2F%3E%3Cpath%20fill%3D%22%23fff3db%22%20d%3D%22M18%205%204%2012v2h28v-2ZM7%2016h3v10H7zm6%200h3v10h-3zm7%200h3v10h-3zm6%200h3v10h-3ZM5%2028h26v3H5z%22%2F%3E%3C%2Fsvg%3E">
 <title>云财漫游 · 云南财经大学双校区 3D 互动地图</title>
 <meta name="description" content="非官方校园游戏。模拟航拍龙泉路和安宁校区，进食堂、教室与图书馆，骑车、问路、参加比赛。">
-<link rel="preload" href="campus-b752453f20c4.js" as="script">
+<link rel="preload" href="campus-9821531827a8.js" as="script">
 <script>// Load the chosen campus only. Keep completed parts so refreshes resume a slow transfer.
 window.mapReady=(async()=>{
   const site=location.hash.split('/')[0]==='#anning'?'anning':'longquan'
@@ -64,7 +64,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
 },{once:true})
 
 </script>
-<link rel="stylesheet" href="campus-ca4537906cbb.css">
+<link rel="stylesheet" href="campus-45057db991e2.css">
 </head>
 <body>
 <div id="paper"></div>
@@ -194,7 +194,10 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
  <button id="muteAll"></button>
  <div id="soundNote" role="status"></div>
  <div class="soundCredit"><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037" target="_blank" rel="noopener noreferrer">Carefree · Kevin MacLeod</a><br>
- <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · 已剪辑、调音并循环</div>
+ <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · 已剪辑、调音并循环<br>
+ <a href="https://commons.wikimedia.org/wiki/File:Josh_Woodward_-_Only_Whispering_-_11_-_Goodbye_To_Spring.ogg" target="_blank" rel="noopener noreferrer">Goodbye to Spring · Josh Woodward</a><br>
+ <a href="https://creativecommons.org/licenses/by/3.0/us/" target="_blank" rel="noopener noreferrer">CC BY 3.0 US</a> · 节选、淡入淡出、调音与转码<br>
+ 《湖边的风》《放学别走》和掌声由 AI 生成</div>
 </dialog>
 <dialog id="skyLetter" aria-labelledby="wishTitle">
  <h2 id="wishTitle">把心愿写进夜空</h2>
@@ -258,8 +261,54 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
    <div id="roomFocus"><button id="roomSeek"><span id="roomBearing" data-icon="arrow"></span><span id="roomInstruction"></span></button>
     <button id="roomAction" hidden><kbd>E</kbd><span></span></button>
     <button id="roomStand" hidden data-icon="walk">起身</button>
+    <button id="roomConcert" hidden data-icon="mic">校园歌手大赛</button>
    </div>
    <div id="roomKeys">WASD 移动  ·  拖动环顾  ·  E 互动  ·  Esc 出楼</div>
+   <section id="concert" aria-label="校园音乐节" hidden>
+    <header>
+     <div class="gigLocation"><span data-icon="mic"></span><div><small id="gigHall"></small><b id="gigHeading">校园歌手大赛</b></div></div>
+     <button class="openSound" aria-label="声音设置" aria-haspopup="dialog"></button>
+     <button id="gigPause" data-icon="pause" aria-label="暂停" hidden></button>
+     <button id="gigExit" data-icon="close" aria-label="离开音乐节"></button>
+    </header>
+    <article id="gigTicket">
+     <div id="gigMenu">
+      <div id="gigModes" role="group" aria-label="选择活动">
+       <button data-gig="sing">歌手大赛</button><button data-gig="echo">乐队接力</button><button data-gig="photo">舞台抓拍</button>
+      </div>
+      <p id="gigHint"></p>
+      <div id="gigAlbum">
+       <button id="gigPrev" data-icon="left" aria-label="上一首"></button>
+       <div id="gigRecord"></div>
+       <div id="gigInfo"><b id="gigTitle"></b><small id="gigArtist"></small></div>
+       <button id="gigNext" data-icon="right" aria-label="下一首"></button>
+      </div>
+      <div id="gigMeta"><span id="gigTrack"></span><span id="gigTempo"></span><span id="gigBest"></span></div>
+      <input type="file" id="gigFile" accept="audio/*,.mp3,.m4a,.wav,.ogg" hidden>
+      <div class="gigButtons"><button id="gigLocal" data-icon="note">本机选歌</button><button id="gigStart">登台参赛</button></div>
+      <small id="gigNote" role="status">本机选歌只在设备上播放，不上传文件</small>
+     </div>
+     <div id="gigSummary" hidden>
+      <div id="gigMedal"><div><small id="gigStamp"></small><h2 id="gigRank"></h2></div><strong id="gigScore"></strong></div>
+      <div id="gigStats"></div>
+      <p id="gigReview"></p>
+      <button id="gigSave" hidden>保存舞台照</button>
+      <div class="gigButtons"><button id="gigAnother">换个节目</button><button id="gigReplay">再来一次</button></div>
+     </div>
+    </article>
+    <div id="gigLive" hidden>
+     <div id="gigHud"><div><strong id="gigPoints"></strong><b id="gigStreak"></b></div><span id="gigLeft"></span></div>
+     <div id="gigProgress"><i></i></div>
+     <div id="gigFocus" hidden><i></i><b></b></div>
+     <div id="gigControl">
+      <div id="gigReaction"></div>
+      <div id="gigPrompt"></div>
+      <div id="gigEcho" hidden></div>
+      <div id="gigPads"></div>
+     </div>
+    </div>
+    <div id="gigRest" hidden><article><h2>中场休息</h2><p id="gigPausedTitle"></p><button id="gigResume" data-icon="tour">继续演出</button><button id="gigBack">重新选曲</button><button id="gigLeave">回到礼堂</button></article></div>
+   </section>
    <section id="indoorMatch" aria-label="场馆挑战" hidden>
     <div class="trialTop"><div><small id="trialLabel"></small><strong id="trialTally"></strong></div><button id="trialExit" data-icon="close" aria-label="退出挑战"></button></div>
     <div id="trialPanel">
@@ -281,6 +330,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
  <div id="activities" hidden>
    <article role="dialog" aria-modal="true" aria-labelledby="activityTitle">
     <header><div><small id="activityCampus"></small><h2 id="activityTitle">校园生活</h2></div><button id="activityClose" class="pIcon" aria-label="关闭校园生活" data-icon="close"></button></header>
+    <button id="concertTrip"><span data-icon="mic"></span><b>校园音乐节</b><span>歌手大赛 · 乐队 · 抓拍</span><span data-icon="right"></span></button>
     <button id="nightTrip"><span data-icon="lantern"></span><b>星灯夜游会</b><span>画灯 · 逛摊 · 看秀</span><span data-icon="right"></span></button>
     <button id="roomTrip" aria-haspopup="dialog"><span data-icon="door"></span><b>进楼逛逛</b><span>食堂 · 教室 · 图书馆</span><span data-icon="right"></span></button>
     <button id="fairTrip" aria-haspopup="dialog"><span data-icon="scenery"></span><b>校园集章</b><span id="fairCount"></span><span data-icon="right"></span></button>
@@ -576,7 +626,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
 </section>
 
 <div id="status" role="status" aria-live="polite"></div>
-<div id="loading"><div class="loading-symbol"></div><strong>云南财经大学</strong><progress id="mapProgress" aria-label="校区下载进度" style="width:min(232px,76vw);height:9px;accent-color:#a81937" max="1"></progress><span id="progress">正在载入三维校园…</span><small style="line-height:1.75;color:#536c67">云财漫游 · 第 13 版<br>首次载入可能较慢，刷新可续传</small><noscript>请在支持 JavaScript 的浏览器中打开。</noscript></div>
-<script src="campus-b752453f20c4.js" onerror="document.getElementById('progress').textContent='下载中断，请检查网络后刷新页面。'"></script>
+<div id="loading"><div class="loading-symbol"></div><strong>云南财经大学</strong><progress id="mapProgress" aria-label="校区下载进度" style="width:min(232px,76vw);height:9px;accent-color:#a81937" max="1"></progress><span id="progress">正在载入三维校园…</span><small style="line-height:1.75;color:#536c67">云财漫游 · 第 14 版<br>首次载入可能较慢，刷新可续传</small><noscript>请在支持 JavaScript 的浏览器中打开。</noscript></div>
+<script src="campus-9821531827a8.js" onerror="document.getElementById('progress').textContent='下载中断，请检查网络后刷新页面。'"></script>
 </body>
 </html>

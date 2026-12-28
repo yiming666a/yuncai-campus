@@ -1,13 +1,13 @@
 // Only handle this game's public, same-origin files. Each campus model is
 // cached independently by load-map.js after its individual parts are verified.
 const root=self.registration.scope
-const files=['./','campus-b752453f20c4.js','campus-ca4537906cbb.css']
-const shell='ynufe-campus-shell-4076171c3f14'
+const files=['./','campus-9821531827a8.js','campus-45057db991e2.css']
+const shell='ynufe-campus-shell-fecc823b338e'
 const assets='ynufe-campus-media-1'
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(shell)
-    const html=await fetch(root+'?shell=4076171c3f14',{cache:'reload'})
+    const html=await fetch(root+'?shell=fecc823b338e',{cache:'reload'})
     if(!html.ok||!(await html.clone().text()).includes(files[1]))throw Error('Campus update in progress')
     await cache.addAll(files.slice(1).map(name=>root+name))
     await cache.put(root,html)
@@ -26,7 +26,7 @@ self.addEventListener('fetch',event=>{
   if(req.method!=='GET'||!req.url.startsWith(root)||req.headers.has('range'))return
   const path=new URL(req.url).pathname.slice(new URL(root).pathname.length)
   const home=req.mode==='navigate'&&(path===''||path==='index.html'||path==='play.html')
-  const media=/^(views\/[a-f0-9]{16}\.webp|campus\.wav|carefree\.mp3)$/.test(path)
+  const media=/^(views\/[a-f0-9]{16}\.webp|campus\.wav|carefree\.mp3|stage-(?:spring|lake|city|cheers)\.mp3)$/.test(path)
   if(!home&&!media&&!files.includes(path))return
   event.respondWith((async()=>{
     let cache
