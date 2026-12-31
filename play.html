@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-chat="local" data-release="17">
+<html lang="zh-CN" data-chat="local" data-release="18">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%2210%22%20fill%3D%22%23941f3c%22%2F%3E%3Cpath%20fill%3D%22%23fff3db%22%20d%3D%22M18%205%204%2012v2h28v-2ZM7%2016h3v10H7zm6%200h3v10h-3zm7%200h3v10h-3zm6%200h3v10h-3ZM5%2028h26v3H5z%22%2F%3E%3C%2Fsvg%3E">
 <title>云财漫游 · 云南财经大学双校区 3D 互动地图</title>
 <meta name="description" content="非官方校园游戏。模拟航拍龙泉路和安宁校区，进食堂、教室与图书馆，骑车、问路、参加比赛。">
-<link rel="preload" href="campus-7c9b4b635420.js" as="script">
+<link rel="preload" href="campus-b916ba5df049.js" as="script">
 <script>// Load the chosen campus only. Keep completed parts so refreshes resume a slow transfer.
 async function campusParts(files,folder,report,signal,parallel=5){
   const bytes=new Array(files.length)
@@ -19,7 +19,7 @@ async function campusParts(files,folder,report,signal,parallel=5){
     const url=folder+'/'+id+'.bin'
     let saved
     try{saved=await cache?.match(url)}catch{}
-    if(!saved&&navigator.onLine===false&&cache&&folder==='songs')throw Error('这段音乐还未缓存')
+    if(!saved&&navigator.onLine===false&&cache)throw Error(folder==='songs'?'这段音乐还未缓存':'该校区资源未缓存，请联网打开一次')
     for(let attempt=0;attempt<3;attempt++){
       if(signal?.aborted)throw signal.reason
       const abort=new AbortController()
@@ -55,7 +55,7 @@ async function campusParts(files,folder,report,signal,parallel=5){
   return new Blob(bytes)
 }
 const site=location.hash.split('/')[0]==='#anning'?'anning':'longquan'
-const mapParts={"longquan":{"start":[["b56b0923ed4552b63f38",98304],["42c9a05c20a5b8934834",98304],["ce7aac2f6eab0f94b854",98304],["c713ccc14396b6302b4b",98304],["4ffd2952c3b3eb474b66",98304],["6dcd369567e37f01a1de",98304],["d46d04a00afb629ec422",98304],["8fdbf770b59bccf285f1",98304],["3bd6b0e2d6db7963458f",98304],["201fc3bdbe931757b8b6",98304],["610781769b529ad5cea8",98304],["06686744277b349ca8c9",98304],["68d7955d44c6e790a45a",98304],["990cbc333a1f72d6659c",98304],["631461656043075a3361",98304],["0bff8a706fcf374465ae",98304],["103b3d0afe1e42d7bd88",98304],["6d5ac1c01f8c8f92452b",98304],["9dd00e57faf606c75e41",98304],["0ecf1f444690694b004c",92437],["fb79cffc5f1e01aaa17f",62180]],"cards":[["1574ad85adf60dd6cff5",98304],["6c7c02873394cbe7e4bc",98304],["9ecfa6e81b478d1c5c13",98304],["6c83683b53b1dca50314",98304],["e8afd5516886e3309a21",98304],["4131e09b21843a89e426",6995]]},"anning":{"start":[["82bc47719736fc5c26ca",98304],["011f999506de1b75e5fa",98304],["60771242497c17c8a642",98304],["43154f994d884ac7385f",98304],["cbc9a190a9381860eb7f",98304],["c4c02586adb61a816f37",98304],["6bbf06ea5179e3ddb7da",98304],["adde2152c85066b5a46b",98304],["9df1ce01a1e08e42d54f",98304],["0156ccd4faa289ab6844",98304],["ab2b2945c8d0a7bf5167",98304],["834d2c3eea323541a73a",98304],["e2bbeec64c08015a907e",87188],["f881bdd1be38ebba04eb",36780]],"cards":[["f9f501203164b953c574",98304],["6d288d99ca7d89b0023d",98304],["65168a969ecd836d0a35",75865]]}}[site]
+const mapParts={"longquan":{"start":[["b56b0923ed4552b63f38",98304],["42c9a05c20a5b8934834",98304],["ce7aac2f6eab0f94b854",98304],["c713ccc14396b6302b4b",98304],["4ffd2952c3b3eb474b66",98304],["6dcd369567e37f01a1de",98304],["d46d04a00afb629ec422",98304],["8fdbf770b59bccf285f1",98304],["3bd6b0e2d6db7963458f",98304],["201fc3bdbe931757b8b6",98304],["610781769b529ad5cea8",98304],["06686744277b349ca8c9",98304],["68d7955d44c6e790a45a",98304],["990cbc333a1f72d6659c",98304],["631461656043075a3361",98304],["0bff8a706fcf374465ae",98304],["103b3d0afe1e42d7bd88",98304],["6d5ac1c01f8c8f92452b",98304],["9dd00e57faf606c75e41",98304],["0ecf1f444690694b004c",92437],["edcde2f23615e1d3cd9b",62639]],"cards":[["1574ad85adf60dd6cff5",98304],["6c7c02873394cbe7e4bc",98304],["9ecfa6e81b478d1c5c13",98304],["6c83683b53b1dca50314",98304],["e8afd5516886e3309a21",98304],["8b3b51cc9329b5fe4887",12014]]},"anning":{"start":[["82bc47719736fc5c26ca",98304],["011f999506de1b75e5fa",98304],["60771242497c17c8a642",98304],["43154f994d884ac7385f",98304],["cbc9a190a9381860eb7f",98304],["c4c02586adb61a816f37",98304],["6bbf06ea5179e3ddb7da",98304],["adde2152c85066b5a46b",98304],["9df1ce01a1e08e42d54f",98304],["0156ccd4faa289ab6844",98304],["ab2b2945c8d0a7bf5167",98304],["834d2c3eea323541a73a",98304],["e2bbeec64c08015a907e",87188],["d490c8d8722fe5694d4a",37253]],"cards":[["f9f501203164b953c574",98304],["6d288d99ca7d89b0023d",98304],["ed92946211740bfa38fe",81072]]}}[site]
 window.mapReady=(()=>{
   let percent=0
   function show(){
@@ -86,7 +86,7 @@ async function upgradeCampusCards(current){
 }
 const songParts={"campus.wav":[["70d52a25d27ae7d8c47d",49152],["4102f7fe262f4eb9451a",49152],["d5e0d8c610b1f7722118",49152],["aca6f37aefda444751ec",49152],["bec9ba0fc9ee75d0ec9c",49152],["1b2cf9b8b66024096be8",49152],["80d0184285b1be5bf198",15668]],"carefree.mp3":[["529705ae200a4d8a6c66",49152],["7f6e71c1eba0cb4b094d",49152],["9e4ae53866d3c0d4166e",49152],["33d4ef2c593862eb1b42",49152],["37acc7e4ffe91eae3d41",49152],["31c1eb0b914040f14c6e",49152],["f00619dbf7aecfbf7327",49152],["e1a6f67ea735ae2e35d4",49152],["03340bbc8eac0b404042",49152],["3353d69ded787f03ae8c",49152],["cee213c85c1014408ddf",49152],["7bed45e2a676bf49caa9",49152],["fcbbd1db60aa60352dc4",49152],["f33eb3a12cd8b6986482",49152],["27675a48306f938cd6e0",40961]],"stage-spring.mp3":[["d139c11b323d31221c4f",49152],["676944e556a77f3bfc9c",49152],["846ac50516399688d642",49152],["e9e6a2169beae9a11b1c",49152],["40b0931764ef7a271991",49152],["658f2d7ac4aa6c219470",49152],["bb146314f40375255eac",49152],["2f61f7f89b7945500f9c",16784]],"stage-lake.mp3":[["f21c56b1c0c0c3f7622f",49152],["fc05b848a6da026962a6",49152],["d3a20223024a88b6521c",49152],["4e43b99225f1c28316c9",49152],["1865725e0edd0abd2eeb",49152],["4563866344ba63b13359",49152],["ec542257ed3ff9bcee78",49152],["22ac2f67bef3d6cb8e70",40606]],"stage-city.mp3":[["fb8943c51fe797b6d937",49152],["b4a8e6dd38e93ad894ae",49152],["0f04fb99d76362d608d1",49152],["9997bad5fb509f4d8708",49152],["5aba71d1b72e44ce6f32",49152],["dc7eb64832e620132697",49152],["c93df193a911afe7501d",41798]],"stage-cheers.mp3":[["90930b2832584018e478",49152],["5a0ac8f1847fb3782492",6533]]}
 // On direct links, use map download time for the activity's first sound.
-const openingSong=/\/(kitchen|kites|boats)$/.test(location.hash)?'campus.wav':'stage-spring.mp3'
+const openingSong=/\/(kitchen|kites|boats|pottery)$/.test(location.hash)?'campus.wav':'stage-spring.mp3'
 let preview
 function warmSong(){
   if(preview||navigator.onLine===false||navigator.connection?.saveData)return
@@ -95,7 +95,7 @@ function warmSong(){
     task.progress=value;task.report?.(value)
   },task.abort.signal,2).catch(()=>{preview=null;return null})
 }
-if(/\/(concert|kitchen|kites|boats)$/.test(location.hash))warmSong()
+if(/\/(concert|kitchen|kites|boats|pottery)$/.test(location.hash))warmSong()
 else window.mapReady.then(blob=>{if(blob instanceof Blob)warmSong()})
 window.loadSongParts=async(file,progress,signal)=>{
   if(file===openingSong&&preview){
@@ -120,7 +120,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
 },{once:true})
 
 </script>
-<link rel="stylesheet" href="campus-8625c95d37f5.css">
+<link rel="stylesheet" href="campus-5227c035e69a.css">
 </head>
 <body>
 <div id="paper"></div>
@@ -321,6 +321,51 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
     <button id="roomCook" hidden data-icon="food">我来掌勺</button>
    </div>
    <div id="roomKeys">WASD 移动  ·  拖动环顾  ·  E 互动  ·  Esc 出楼</div>
+   <section id="pottery" aria-label="校园陶艺社" hidden>
+    <div id="clayTop">
+     <strong><span data-icon="clay"></span>陶艺社<i id="clayTitle"></i></strong>
+     <button id="clayShelf" aria-label="查看作品架" data-icon="book"><span>作品架</span></button>
+     <button id="clayAngle" aria-label="切换陶艺视角"></button>
+     <button class="openSound" aria-label="声音设置"></button>
+     <button id="claySnap" data-icon="cam" aria-label="制作陶艺明信片"></button>
+     <button id="clayExit" data-icon="close" aria-label="离开陶轮"></button>
+    </div>
+    <aside id="clayPanel">
+     <div id="clayAdjust">
+      <h3>拖动陶泥，捏出形状</h3>
+      <p id="claySize"></p>
+      <div class="clayRow"><button data-form="0">梅瓶</button><button data-form="1">茶盏</button><button data-form="2">花器</button></div>
+      <div class="claySliders">
+       <label>高度<input id="clayHeight" type="range" min="28" max="85" aria-label="改变高度"></label>
+       <label><span id="clayZone">器身</span><input id="clayLevel" type="range" min="0" max="36" aria-label="由器足选至器口"></label>
+       <label>宽度<input id="clayWidth" type="range" min="62" max="407" aria-label="调节选中部位的宽度"></label>
+      </div>
+      <div class="clayRow"><button id="clayUndo">撤回</button><button id="clayNext" class="clayYes">选釉色与纹样</button></div>
+     </div>
+     <div id="clayColors" hidden>
+      <h3 id="clayName"></h3>
+      <p>左右滑动看纹样，挑一件送进窑里</p>
+      <div class="clayRow"><button data-glaze="0">湖青</button><button data-glaze="1">青花</button><button data-glaze="2">柿红</button><button data-glaze="3">暮紫</button></div>
+      <div class="clayRow"><button data-pattern="0">山水</button><button data-pattern="1">海浪</button><button data-pattern="2">落花</button><button data-pattern="3">素面</button></div>
+      <div class="clayRow"><button id="clayBack">再捏捏</button><button id="clayBake" class="clayYes">入窑烧制</button></div>
+     </div>
+     <div id="clayFire" hidden>
+      <h3 id="clayHeat">入窑</h3>
+      <progress id="clayMeter" max="1" value="0"></progress>
+     </div>
+     <div id="clayDone" hidden>
+      <h3 id="clayResult"></h3>
+      <p id="clayReceipt"></p>
+      <div class="clayRow"><button id="clayReturn">回教室</button><button class="clayYes" id="clayNew">再做一件</button></div>
+     </div>
+     <div id="clayRack" hidden>
+      <h3>我的作品架</h3>
+      <p>这台设备上，两个校区最近的三件作品</p>
+      <div id="claySaved"></div>
+      <button id="clayResume" class="clayYes">回到陶轮</button>
+     </div>
+    </aside>
+   </section>
    <section id="kitchen" aria-label="食堂掌勺日" hidden>
     <div class="mealNav">
      <strong><span data-icon="food"></span><span id="mealHall"></span></strong>
@@ -430,6 +475,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
  <div id="activities" hidden>
    <article role="dialog" aria-modal="true" aria-labelledby="activityTitle">
     <header><div><small id="activityCampus"></small><h2 id="activityTitle">校园生活</h2></div><button id="activityClose" class="pIcon" aria-label="关闭校园生活" data-icon="close"></button></header>
+    <button id="clayTrip"><span data-icon="clay"></span><b>校园陶艺社</b><span>拉坯 · 上釉 · 收藏</span><span data-icon="right"></span></button>
     <button id="boatTrip"><span data-icon="boat"></span><b>湖畔遥控船赛</b><span>选船 · 绕标 · 兜风</span><span data-icon="right"></span></button>
     <button id="kiteTrip"><span data-icon="kite"></span><b>校园风筝节</b><span>放飞 · 追花 · 拍照</span><span data-icon="right"></span></button>
     <button id="concertTrip"><span data-icon="mic"></span><b>校园音乐节</b><span>歌手大赛 · 乐队 · 抓拍</span><span data-icon="right"></span></button>
@@ -781,7 +827,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
 </section>
 
 <div id="status" role="status" aria-live="polite"></div>
-<div id="loading"><div class="loading-symbol"></div><strong>云南财经大学</strong><progress id="mapProgress" aria-label="校区下载进度" style="width:min(232px,76vw);height:9px;accent-color:#a81937" max="1"></progress><span id="progress">正在载入三维校园…</span><small style="line-height:1.75;color:#536c67">云财漫游 · 第 17 版<br>首次载入可能较慢，刷新可续传</small><noscript>请在支持 JavaScript 的浏览器中打开。</noscript></div>
-<script src="campus-7c9b4b635420.js" onerror="document.getElementById('progress').textContent='下载中断，请检查网络后刷新页面。'"></script>
+<div id="loading"><div class="loading-symbol"></div><strong>云南财经大学</strong><progress id="mapProgress" aria-label="校区下载进度" style="width:min(232px,76vw);height:9px;accent-color:#a81937" max="1"></progress><span id="progress">正在载入三维校园…</span><small style="line-height:1.75;color:#536c67">云财漫游 · 第 18 版<br>首次载入可能较慢，刷新可续传</small><noscript>请在支持 JavaScript 的浏览器中打开。</noscript></div>
+<script src="campus-b916ba5df049.js" onerror="document.getElementById('progress').textContent='下载中断，请检查网络后刷新页面。'"></script>
 </body>
 </html>
