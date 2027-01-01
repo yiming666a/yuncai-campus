@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-chat="local" data-release="21">
+<html lang="zh-CN" data-chat="local" data-release="22">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -8,7 +8,7 @@
 <title>云财漫游 · 云南财经大学双校区 3D 互动地图</title>
 <meta name="description" content="非官方校园游戏。模拟航拍龙泉路和安宁校区，进食堂、教室与图书馆，骑车、问路、参加比赛。">
 <link rel="preload" href="campus-292a1e84c0d3.js" as="script">
-<link rel="preload" href="campus-de8e9b5b09e4.js" as="script">
+<link rel="preload" href="campus-b962cc7fc839.js" as="script">
 <script>// Load the chosen campus only. Keep completed parts so refreshes resume a slow transfer.
 async function campusParts(files,folder,report,signal,parallel=5){
   const bytes=new Array(files.length)
@@ -94,7 +94,7 @@ async function upgradeCampusCards(current){
     }
   }catch{ /* Keep the bundled small previews when offline. */ }
 }
-const songParts={"campus.wav":[["70d52a25d27ae7d8c47d",49152],["4102f7fe262f4eb9451a",49152],["d5e0d8c610b1f7722118",49152],["aca6f37aefda444751ec",49152],["bec9ba0fc9ee75d0ec9c",49152],["1b2cf9b8b66024096be8",49152],["80d0184285b1be5bf198",15668]],"carefree.mp3":[["529705ae200a4d8a6c66",49152],["7f6e71c1eba0cb4b094d",49152],["9e4ae53866d3c0d4166e",49152],["33d4ef2c593862eb1b42",49152],["37acc7e4ffe91eae3d41",49152],["31c1eb0b914040f14c6e",49152],["f00619dbf7aecfbf7327",49152],["e1a6f67ea735ae2e35d4",49152],["03340bbc8eac0b404042",49152],["3353d69ded787f03ae8c",49152],["cee213c85c1014408ddf",49152],["7bed45e2a676bf49caa9",49152],["fcbbd1db60aa60352dc4",49152],["f33eb3a12cd8b6986482",49152],["27675a48306f938cd6e0",40961]],"stage-spring.mp3":[["d139c11b323d31221c4f",49152],["676944e556a77f3bfc9c",49152],["846ac50516399688d642",49152],["e9e6a2169beae9a11b1c",49152],["40b0931764ef7a271991",49152],["658f2d7ac4aa6c219470",49152],["bb146314f40375255eac",49152],["2f61f7f89b7945500f9c",16784]],"stage-lake.mp3":[["f21c56b1c0c0c3f7622f",49152],["fc05b848a6da026962a6",49152],["d3a20223024a88b6521c",49152],["4e43b99225f1c28316c9",49152],["1865725e0edd0abd2eeb",49152],["4563866344ba63b13359",49152],["ec542257ed3ff9bcee78",49152],["22ac2f67bef3d6cb8e70",40606]],"stage-city.mp3":[["fb8943c51fe797b6d937",49152],["b4a8e6dd38e93ad894ae",49152],["0f04fb99d76362d608d1",49152],["9997bad5fb509f4d8708",49152],["5aba71d1b72e44ce6f32",49152],["dc7eb64832e620132697",49152],["c93df193a911afe7501d",41798]],"stage-cheers.mp3":[["90930b2832584018e478",49152],["5a0ac8f1847fb3782492",6533]]}
+const songParts={"campus.wav":[["042d34d423793fc73e4f",49152],["4102f7fe262f4eb9451a",49152],["d5e0d8c610b1f7722118",49152],["aca6f37aefda444751ec",49152],["bec9ba0fc9ee75d0ec9c",49152],["1b2cf9b8b66024096be8",49152],["996613693c3f05efe72f",28868]],"carefree.mp3":[["529705ae200a4d8a6c66",49152],["7f6e71c1eba0cb4b094d",49152],["9e4ae53866d3c0d4166e",49152],["33d4ef2c593862eb1b42",49152],["37acc7e4ffe91eae3d41",49152],["31c1eb0b914040f14c6e",49152],["f00619dbf7aecfbf7327",49152],["e1a6f67ea735ae2e35d4",49152],["03340bbc8eac0b404042",49152],["3353d69ded787f03ae8c",49152],["cee213c85c1014408ddf",49152],["7bed45e2a676bf49caa9",49152],["fcbbd1db60aa60352dc4",49152],["f33eb3a12cd8b6986482",49152],["27675a48306f938cd6e0",40961]],"stage-spring.mp3":[["d139c11b323d31221c4f",49152],["676944e556a77f3bfc9c",49152],["846ac50516399688d642",49152],["e9e6a2169beae9a11b1c",49152],["40b0931764ef7a271991",49152],["658f2d7ac4aa6c219470",49152],["bb146314f40375255eac",49152],["2f61f7f89b7945500f9c",16784]],"stage-lake.mp3":[["f21c56b1c0c0c3f7622f",49152],["fc05b848a6da026962a6",49152],["d3a20223024a88b6521c",49152],["4e43b99225f1c28316c9",49152],["1865725e0edd0abd2eeb",49152],["4563866344ba63b13359",49152],["ec542257ed3ff9bcee78",49152],["22ac2f67bef3d6cb8e70",40606]],"stage-city.mp3":[["fb8943c51fe797b6d937",49152],["b4a8e6dd38e93ad894ae",49152],["0f04fb99d76362d608d1",49152],["9997bad5fb509f4d8708",49152],["5aba71d1b72e44ce6f32",49152],["dc7eb64832e620132697",49152],["c93df193a911afe7501d",41798]],"stage-cheers.mp3":[["90930b2832584018e478",49152],["5a0ac8f1847fb3782492",6533]]}
 // On direct links, use map download time for the activity's first sound.
 const openingSong=/\/(kitchen|kites|boats|pottery)$/.test(location.hash)?'campus.wav':'stage-spring.mp3'
 let preview
@@ -130,7 +130,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
 },{once:true})
 
 </script>
-<link rel="stylesheet" href="campus-4673754133bd.css">
+<link rel="stylesheet" href="campus-fd148ed1ff51.css">
 </head>
 <body>
 <div id="paper"></div>
@@ -345,7 +345,28 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
     <button id="roomStand" hidden data-icon="walk">起身</button>
     <button id="roomConcert" hidden data-icon="mic">校园歌手大赛</button>
     <button id="roomCook" hidden data-icon="food">我来掌勺</button>
+    <button id="roomRacket" hidden data-icon="racket">羽球擂台</button>
    </div>
+   <section id="racket" aria-label="羽球擂台" hidden>
+    <div id="racketTop">
+     <button id="racketExit" data-icon="left" aria-label="返回体育馆"></button>
+     <div id="racketScore"><b>我</b><strong id="racketHome">0</strong><small id="racketCount">先得 5 分</small><strong id="racketAway">0</strong><b id="racketName"></b></div>
+     <button id="racketPause" data-icon="pause" aria-label="暂停比赛"></button>
+     <button id="racketCam" data-icon="cam" title="切换全场或跟拍视角 · C" aria-label="切换跟拍视角" aria-pressed="false"></button>
+    </div>
+    <div id="racketCall" role="status" hidden></div>
+    <div id="racketCard">
+     <small id="racketTag"></small><h2 id="racketTitle">羽球擂台</h2><p id="racketInfo"></p>
+     <div id="racketRivals"><button>新手搭子</button><button>校队主将</button></div>
+     <b id="racketBest"></b>
+     <button id="racketStart">上场</button>
+    </div>
+    <div id="racketPlay" hidden>
+     <div id="racketAim" aria-label="选择回球方向"><button>左线<kbd>A</kbd></button><button>中路<kbd>S</kbd></button><button>右线<kbd>D</kbd></button></div>
+     <div id="racketBar"><div id="racketTimer"><i></i></div><strong id="racketHint"></strong></div>
+     <div id="racketShots"><button>高远球<kbd>J</kbd></button><button>吊球<kbd>K</kbd></button><button>扣杀<kbd>L</kbd></button></div>
+    </div>
+   </section>
    <div id="roomKeys">WASD 移动  ·  拖动环顾  ·  E 互动  ·  Esc 出楼</div>
    <section id="pottery" aria-label="校园陶艺社" hidden>
     <div id="clayTop">
@@ -501,6 +522,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
  <div id="activities" hidden>
    <article role="dialog" aria-modal="true" aria-labelledby="activityTitle">
     <header><div><small id="activityCampus"></small><h2 id="activityTitle">校园生活</h2></div><button id="nearTrip" data-icon="label" aria-haspopup="dialog">附近逛逛</button><button id="activityClose" class="pIcon" aria-label="关闭校园生活" data-icon="close"></button></header>
+    <button id="racketTrip"><span data-icon="racket"></span><b>羽球擂台</b><span>选边 · 吊球 · 扣杀</span><span data-icon="right"></span></button>
     <button id="shuttleTrip" aria-haspopup="dialog"><span data-icon="bus"></span><b>环校小巴</b><span>选站 · 按铃 · 沿途拍照</span><span data-icon="right"></span></button>
     <button id="clayTrip"><span data-icon="clay"></span><b>校园陶艺社</b><span>拉坯 · 上釉 · 收藏</span><span data-icon="right"></span></button>
     <button id="boatTrip"><span data-icon="boat"></span><b>湖畔遥控船赛</b><span>选船 · 绕标 · 兜风</span><span data-icon="right"></span></button>
@@ -866,7 +888,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
  <strong>云南财经大学</strong>
  <progress id="mapProgress" aria-label="校区下载进度" style="width:min(232px,76vw);height:9px;accent-color:#a81937" max="1"></progress><span id="progress">正在载入三维校园…</span>
  <button id="puzzleEarly" aria-haspopup="dialog">边等边玩 · 拼一张校园照</button>
- <small style="line-height:1.75;color:#536c67">云财漫游 · 第 21 版<br>首次载入可能较慢，刷新可续传</small><noscript>请在支持 JavaScript 的浏览器中打开。</noscript>
+ <small style="line-height:1.75;color:#536c67">云财漫游 · 第 22 版<br>首次载入可能较慢，刷新可续传</small><noscript>请在支持 JavaScript 的浏览器中打开。</noscript>
  <div class="loading-symbol"></div>
 </div>
 <dialog id="photoPuzzle" aria-labelledby="puzzlePlace">
@@ -992,6 +1014,6 @@ const photoPuzzle=(()=>{
   return open
 })()</script>
 <script src="campus-292a1e84c0d3.js" onerror="campusInterrupted()"></script>
-<script src="campus-de8e9b5b09e4.js" onerror="campusInterrupted()"></script>
+<script src="campus-b962cc7fc839.js" onerror="campusInterrupted()"></script>
 </body>
 </html>
