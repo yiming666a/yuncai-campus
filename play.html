@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-chat="local" data-release="20">
+<html lang="zh-CN" data-chat="local" data-release="21">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -8,7 +8,7 @@
 <title>云财漫游 · 云南财经大学双校区 3D 互动地图</title>
 <meta name="description" content="非官方校园游戏。模拟航拍龙泉路和安宁校区，进食堂、教室与图书馆，骑车、问路、参加比赛。">
 <link rel="preload" href="campus-292a1e84c0d3.js" as="script">
-<link rel="preload" href="campus-bed9abe80905.js" as="script">
+<link rel="preload" href="campus-de8e9b5b09e4.js" as="script">
 <script>// Load the chosen campus only. Keep completed parts so refreshes resume a slow transfer.
 async function campusParts(files,folder,report,signal,parallel=5){
   const bytes=new Array(files.length)
@@ -130,7 +130,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
 },{once:true})
 
 </script>
-<link rel="stylesheet" href="campus-1a21f8e5d018.css">
+<link rel="stylesheet" href="campus-4673754133bd.css">
 </head>
 <body>
 <div id="paper"></div>
@@ -313,10 +313,20 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
  <div id="busStops"></div>
  <small>游戏观光线路，站点以游戏地图为准。</small>
 </dialog>
+<dialog id="nearPlaces" aria-labelledby="nearTitle">
+ <div class="nearHead">
+   <div><small id="nearLocation"></small><h2 id="nearTitle">附近逛逛</h2></div>
+   <button id="nearClose" data-icon="close" aria-label="关闭附近逛逛"></button>
+ </div>
+ <div id="nearTypes"><button>推荐</button><button>进楼</button><button>食堂</button><button>车站</button></div>
+ <div id="nearList"></div>
+ <p>距离按直线估算。点「带路」自动步行，随时可用摇杆或方向键接手。</p>
+</dialog>
 <section id="play" aria-label="校园自由探索" hidden>
  <div id="locator">
    <div id="hereMark" data-icon="label"></div>
    <div><small id="hereZone">龙泉路校区</small><h2 id="hereTitle">新阳广场</h2></div>
+   <button id="nearTap" title="附近逛逛 · N" aria-label="附近逛逛" aria-haspopup="dialog" data-icon="right"></button>
  </div>
  <div id="playTools">
    <button id="pSound" class="pIcon openSound" aria-label="声音设置" aria-haspopup="dialog"></button>
@@ -490,7 +500,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
  </div>
  <div id="activities" hidden>
    <article role="dialog" aria-modal="true" aria-labelledby="activityTitle">
-    <header><div><small id="activityCampus"></small><h2 id="activityTitle">校园生活</h2></div><button id="activityClose" class="pIcon" aria-label="关闭校园生活" data-icon="close"></button></header>
+    <header><div><small id="activityCampus"></small><h2 id="activityTitle">校园生活</h2></div><button id="nearTrip" data-icon="label" aria-haspopup="dialog">附近逛逛</button><button id="activityClose" class="pIcon" aria-label="关闭校园生活" data-icon="close"></button></header>
     <button id="shuttleTrip" aria-haspopup="dialog"><span data-icon="bus"></span><b>环校小巴</b><span>选站 · 按铃 · 沿途拍照</span><span data-icon="right"></span></button>
     <button id="clayTrip"><span data-icon="clay"></span><b>校园陶艺社</b><span>拉坯 · 上釉 · 收藏</span><span data-icon="right"></span></button>
     <button id="boatTrip"><span data-icon="boat"></span><b>湖畔遥控船赛</b><span>选船 · 绕标 · 兜风</span><span data-icon="right"></span></button>
@@ -838,6 +848,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
     <p>在道路、操场、广场和林间走动。可以在地图选一个地点进入附近的室外场景。也可以选好路线后点“步行”或“骑车”，沿绿色箭头前进。点路线名称就能停止指引。</p>
     <p class="keyHelp"><b>W / S</b>　前进与后退<br><b>A / D</b>　左右转向<br><b>1 / 2 / 3 / 4</b>　步行、自行车、电动车、滑板<br><b>Shift</b>　加速　 <b>空格</b>　刹车<br><b>拖动</b>　转向、抬头低头，右键环顾四周<br><b>C</b>　切换第一、第三人称<br><b>Esc</b>　返回校园地图</p>
     <p class="touchHelp">底部切换交通方式。左下角摇杆移动，右手拖动画面控制视角。点击右上方相机切换第一、第三人称。</p>
+    <p>点左上角地名或按 N 看附近。选择「带路」会下车步行，点上方罗盘可以停止指路。</p>
     <p>靠近角色后，点人物或按 T 交谈。可以问路、问趣事，或输入想找的楼名。按 E 触发附近的互动、搭车和下车。</p>
     <p>趣事会在探索时随机出现。也可在“校园生活”里点“校园趣事”碰个彩蛋。试试帮同学拍毕业照。</p>
     <p>在“校园生活”里打开“校园寻喵”。跟着爪印靠近校猫，点“逗一逗”再按快门。收进相册后可让猫陪你步行。</p>
@@ -855,7 +866,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
  <strong>云南财经大学</strong>
  <progress id="mapProgress" aria-label="校区下载进度" style="width:min(232px,76vw);height:9px;accent-color:#a81937" max="1"></progress><span id="progress">正在载入三维校园…</span>
  <button id="puzzleEarly" aria-haspopup="dialog">边等边玩 · 拼一张校园照</button>
- <small style="line-height:1.75;color:#536c67">云财漫游 · 第 20 版<br>首次载入可能较慢，刷新可续传</small><noscript>请在支持 JavaScript 的浏览器中打开。</noscript>
+ <small style="line-height:1.75;color:#536c67">云财漫游 · 第 21 版<br>首次载入可能较慢，刷新可续传</small><noscript>请在支持 JavaScript 的浏览器中打开。</noscript>
  <div class="loading-symbol"></div>
 </div>
 <dialog id="photoPuzzle" aria-labelledby="puzzlePlace">
@@ -981,6 +992,6 @@ const photoPuzzle=(()=>{
   return open
 })()</script>
 <script src="campus-292a1e84c0d3.js" onerror="campusInterrupted()"></script>
-<script src="campus-bed9abe80905.js" onerror="campusInterrupted()"></script>
+<script src="campus-de8e9b5b09e4.js" onerror="campusInterrupted()"></script>
 </body>
 </html>
