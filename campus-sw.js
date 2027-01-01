@@ -1,13 +1,13 @@
 // Only handle this game's public, same-origin files. Each campus model is
 // cached independently by load-map.js after its individual parts are verified.
 const root=self.registration.scope
-const files=['./','campus-fa01211c9575.js','campus-48a52f7976b3.css','campus-292a1e84c0d3.js']
-const shell='ynufe-campus-shell-f9618ebcc26d'
+const files=['./','campus-bed9abe80905.js','campus-1a21f8e5d018.css','campus-292a1e84c0d3.js']
+const shell='ynufe-campus-shell-f8d5e8e8163b'
 const assets='ynufe-campus-media-1'
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(shell)
-    const html=await fetch(root+'?shell=f9618ebcc26d',{cache:'reload'})
+    const html=await fetch(root+'?shell=f8d5e8e8163b',{cache:'reload'})
     if(!html.ok||!(await html.clone().text()).includes(files[1]))throw Error('Campus update in progress')
     await cache.addAll(files.slice(1).map(name=>root+name))
     await cache.put(root,html)

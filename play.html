@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-chat="local" data-release="19">
+<html lang="zh-CN" data-chat="local" data-release="20">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -8,7 +8,7 @@
 <title>云财漫游 · 云南财经大学双校区 3D 互动地图</title>
 <meta name="description" content="非官方校园游戏。模拟航拍龙泉路和安宁校区，进食堂、教室与图书馆，骑车、问路、参加比赛。">
 <link rel="preload" href="campus-292a1e84c0d3.js" as="script">
-<link rel="preload" href="campus-fa01211c9575.js" as="script">
+<link rel="preload" href="campus-bed9abe80905.js" as="script">
 <script>// Load the chosen campus only. Keep completed parts so refreshes resume a slow transfer.
 async function campusParts(files,folder,report,signal,parallel=5){
   const bytes=new Array(files.length)
@@ -130,7 +130,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
 },{once:true})
 
 </script>
-<link rel="stylesheet" href="campus-48a52f7976b3.css">
+<link rel="stylesheet" href="campus-1a21f8e5d018.css">
 </head>
 <body>
 <div id="paper"></div>
@@ -306,6 +306,12 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
  <div id="roomChoices"></div>
  <p id="roomEmpty" hidden>没有找到。试试切换到「全部」，或输入更短的名字。</p>
  <p>按校园实景创作的室内体验，布局、菜单与课程为游戏设定。</p>
+</dialog>
+<dialog id="busTicket" aria-labelledby="busTitle">
+ <div><div><small id="busLine"></small><h2 id="busTitle">环校小巴</h2></div><button id="busClose" data-icon="close" aria-label="关闭车票"></button></div>
+ <p>选一站上车，沿途自动集章。按铃可在下一站下车。</p>
+ <div id="busStops"></div>
+ <small>游戏观光线路，站点以游戏地图为准。</small>
 </dialog>
 <section id="play" aria-label="校园自由探索" hidden>
  <div id="locator">
@@ -485,6 +491,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
  <div id="activities" hidden>
    <article role="dialog" aria-modal="true" aria-labelledby="activityTitle">
     <header><div><small id="activityCampus"></small><h2 id="activityTitle">校园生活</h2></div><button id="activityClose" class="pIcon" aria-label="关闭校园生活" data-icon="close"></button></header>
+    <button id="shuttleTrip" aria-haspopup="dialog"><span data-icon="bus"></span><b>环校小巴</b><span>选站 · 按铃 · 沿途拍照</span><span data-icon="right"></span></button>
     <button id="clayTrip"><span data-icon="clay"></span><b>校园陶艺社</b><span>拉坯 · 上釉 · 收藏</span><span data-icon="right"></span></button>
     <button id="boatTrip"><span data-icon="boat"></span><b>湖畔遥控船赛</b><span>选船 · 绕标 · 兜风</span><span data-icon="right"></span></button>
     <button id="puzzleTrip" aria-haspopup="dialog"><span data-icon="puzzle"></span><b>云财拼图社</b><span>双校区 · 照片挑战</span><span data-icon="right"></span></button>
@@ -811,6 +818,11 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
     <div class="shotActions"><a id="downloadShot" download>保存合照</a><button id="closeShot">继续探索</button></div></article>
  </div>
  <div id="townLabels"></div><div id="worldBadges"></div>
+ <section id="busBar" hidden aria-label="乘车信息">
+  <div><span><b id="busCode"></b><small id="busStamps"></small></span><div><strong id="busNow"></strong><small id="busDist"></small></div><button id="busVoice" aria-pressed="false" aria-label="听中文报站">听报站</button></div>
+  <div id="busGuide" aria-live="polite" hidden></div>
+  <div><button id="busBell" aria-pressed="false">下一站下车</button><button id="busLens" title="切换车外机位">跟车</button><button id="busSnap" data-icon="cam" aria-label="拍小巴明信片"></button></div>
+ </section>
  <button id="doAction" hidden><kbd>E</kbd><span>互动</span></button>
  <div id="gameMessage" role="status" hidden></div>
  <div id="radarBox">
@@ -843,7 +855,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{
  <strong>云南财经大学</strong>
  <progress id="mapProgress" aria-label="校区下载进度" style="width:min(232px,76vw);height:9px;accent-color:#a81937" max="1"></progress><span id="progress">正在载入三维校园…</span>
  <button id="puzzleEarly" aria-haspopup="dialog">边等边玩 · 拼一张校园照</button>
- <small style="line-height:1.75;color:#536c67">云财漫游 · 第 19 版<br>首次载入可能较慢，刷新可续传</small><noscript>请在支持 JavaScript 的浏览器中打开。</noscript>
+ <small style="line-height:1.75;color:#536c67">云财漫游 · 第 20 版<br>首次载入可能较慢，刷新可续传</small><noscript>请在支持 JavaScript 的浏览器中打开。</noscript>
  <div class="loading-symbol"></div>
 </div>
 <dialog id="photoPuzzle" aria-labelledby="puzzlePlace">
@@ -969,6 +981,6 @@ const photoPuzzle=(()=>{
   return open
 })()</script>
 <script src="campus-292a1e84c0d3.js" onerror="campusInterrupted()"></script>
-<script src="campus-fa01211c9575.js" onerror="campusInterrupted()"></script>
+<script src="campus-bed9abe80905.js" onerror="campusInterrupted()"></script>
 </body>
 </html>
